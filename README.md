@@ -33,6 +33,7 @@
 | `CSV` | `source, target, relation` — edge list có cấu trúc |
 | `JSON` | `{ nodes: [], links: [] }` hoặc RDF triplet list |
 | `TXT/TSV` | `head \t relation \t tail` — triplet text |
+| `DAT` | Tab/space-separated triplets — FB15k, WN18RR, Freebase... |
 | `TXT/MD/HTML` | **Raw text** → NLP auto-build mode |
 
 ---

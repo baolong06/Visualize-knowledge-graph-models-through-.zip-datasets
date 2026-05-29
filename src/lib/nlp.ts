@@ -166,11 +166,14 @@ export function isStructuredData(files: { name: string; content: string }[]): bo
         if (Array.isArray(d) && d[0]?.head && d[0]?.tail) return true;
       } catch { /* */ }
     }
-    if (ext === 'txt' || ext === 'tsv') {
+    if (ext === 'txt' || ext === 'tsv' || ext === 'dat') {
       const lines = f.content.split('\n').filter(l => l.trim());
       if (lines[0]) {
         const cols = lines[0].split('\t');
         if (cols.length >= 3 && !STOP.has(cols[0].toLowerCase())) return true;
+        // Also detect space-separated triplets (some .dat formats)
+        const spaceCols = lines[0].trim().split(/\s+/);
+        if (cols.length < 3 && spaceCols.length >= 3 && ext === 'dat') return true;
       }
     }
   }

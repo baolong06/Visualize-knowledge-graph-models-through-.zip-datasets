@@ -203,6 +203,7 @@ export async function extractTextFilesFromZip(file: File): Promise<RawTextFile[]
     '.txt', '.md', '.text', '.rst',
     '.csv', '.tsv', '.json',
     '.html', '.htm', '.xml',
+    '.dat',  // KG benchmark datasets: FB15k, WN18RR, Freebase, etc.
   ]);
 
   const entries = Object.entries(zip.files).filter(
@@ -257,7 +258,11 @@ export async function parseZipFile(file: File): Promise<GraphData> {
       } else if (lName.endsWith('.json') || lName.endsWith('.jsonl')) {
         const text = await entry.async('text');
         partial = parseJSON(text);
-      } else if (lName.endsWith('.txt') || lName.endsWith('.tsv')) {
+      } else if (
+        lName.endsWith('.txt') ||
+        lName.endsWith('.tsv') ||
+        lName.endsWith('.dat')  // KG benchmark datasets (FB15k, WN18RR, etc.)
+      ) {
         const text = await entry.async('text');
         partial = parseTripletText(text);
       }
