@@ -1,0 +1,22 @@
+services:
+  neurograph:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # Build-time: target the runner stage (default = last stage)
+      target: runner
+    container_name: neurograph-app
+    image: neurograph:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+    restart: unless-stopped
+    # Health check — polls the app every 30s
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

@@ -1,0 +1,47 @@
+# ── Dependencies / build artifacts ────────────────────────
+node_modules
+.next
+out
+dist
+
+# ── Dev tooling ───────────────────────────────────────────
+.git
+.gitignore
+.eslintrc*
+.eslintignore
+.prettierrc*
+.editorconfig
+
+# ── OS & editor noise ─────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*.swo
+.vscode
+.idea
+
+# ── Test & CI ─────────────────────────────────────────────
+coverage
+.nyc_output
+*.test.ts
+*.spec.ts
+__tests__
+cypress
+playwright-report
+
+# ── Env files (never ship secrets in image) ──────────────
+.env
+.env.*
+!.env.example
+
+# ── Docker files themselves ───────────────────────────────
+Dockerfile
+Dockerfile.*
+docker-compose*
+.dockerignore
+
+# ── README / docs ─────────────────────────────────────────
+README.md
+CHANGELOG.md
+docs/
