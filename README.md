@@ -1,21 +1,13 @@
-<div align="center">
+# NeuroGraph — 3D Knowledge Graph Visualizer
 
-<img src="public/screenshots/01_hero_large_graph.png" alt="NeuroGraph — 3D Knowledge Graph Visualizer" width="100%"/>
-
-# NeuroGraph
-
-### 3D Knowledge Graph Visualizer · Powered by WebGL & NLP
+![NeuroGraph Hero](public/screenshots/01_hero_large_graph.png)
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://typescriptlang.org)
 [![Three.js](https://img.shields.io/badge/Three.js-WebGL-black?logo=three.js)](https://threejs.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**NeuroGraph** là một ứng dụng web trực quan hóa đồ thị tri thức (Knowledge Graph) 3D tương tác, sử dụng WebGL và Force-Directed simulation. Hỗ trợ cả **dữ liệu có cấu trúc** (CSV/JSON/TXT triplets) lẫn **văn bản thô** — tự động xây dựng đồ thị tri thức bằng NLP pipeline với trực quan hóa real-time trên không gian 3D.
-
-[🚀 Demo](#demo) · [📖 Hướng dẫn](#hướng-dẫn-sử-dụng) · [⚙️ Cài đặt](#cài-đặt) · [🧠 NLP Engine](#nlp-engine)
-
-</div>
+**NeuroGraph** là ứng dụng web trực quan hóa **Đồ thị Tri thức 3D** tương tác, sử dụng WebGL + Force-Directed simulation. Hỗ trợ dữ liệu có cấu trúc (CSV/JSON/TXT) lẫn **văn bản thô** — tự động xây dựng Knowledge Graph bằng NLP pipeline với trực quan hóa **real-time** trên không gian 3D.
 
 ---
 
@@ -31,7 +23,7 @@
 ### 🧠 Auto-Build từ Văn bản thô (NLP Pipeline)
 - **Auto-detect**: tự nhận biết ZIP chứa raw text hay structured graph data
 - Khi là raw text → tự động chạy NLP pipeline xây dựng Knowledge Graph
-- **Real-time 3D**: nodes và edges xuất hiện dần trên canvas trong khi hệ thống đang phân tích
+- **Real-time 3D**: nodes xuất hiện dần trên canvas trong khi hệ thống phân tích
 - **Terminal log**: xem từng entity được phát hiện theo thời gian thực
 
 ### 📦 Đa định dạng Input
@@ -43,32 +35,21 @@
 | `TXT/TSV` | `head \t relation \t tail` — triplet text |
 | `TXT/MD/HTML` | **Raw text** → NLP auto-build mode |
 
-### 🔍 Search & Explore
-- Tìm kiếm node theo label, lọc theo entity type
-- Click node để highlight và xem connections
-
-### 🎨 Premium Dark UI
-- Dark theme với glassmorphism effects
-- Framer Motion animations & micro-interactions
-- `Outfit` typography từ Google Fonts
-- Sidebar slide-in/out mượt mà
-- Kinetic marquee footer
-
 ---
 
 ## 📸 Screenshots
 
-### Demo Dataset — AI/ML Knowledge Graph (28 nodes · 24 edges)
+### Demo Dataset — AI/ML Knowledge Graph
 
-<img src="public/screenshots/06_demo_graph_clean.png" alt="Demo Graph — AI/ML Knowledge Graph" width="100%"/>
+![Demo Graph](public/screenshots/06_demo_graph_clean.png)
 
-*Graph demo mặc định với đồ thị tri thức về Machine Learning, Neural Networks, NLP*
+*Graph demo mặc định — đồ thị tri thức về Machine Learning, Neural Networks, NLP*
 
 ---
 
 ### Upload Panel — Drag & Drop Dataset
 
-<img src="public/screenshots/03_demo_graph_upload.png" alt="Upload Panel" width="100%"/>
+![Upload Panel](public/screenshots/03_demo_graph_upload.png)
 
 *Sidebar upload hỗ trợ kéo thả ZIP file. Auto-detect format: structured graph hay raw text.*
 
@@ -76,15 +57,15 @@
 
 ### Search Panel — Tìm kiếm trong 2,221 Nodes
 
-<img src="public/screenshots/02_search_panel.png" alt="Search Panel với 2221 nodes" width="100%"/>
+![Search Panel](public/screenshots/02_search_panel.png)
 
-*Search panel hiển thị toàn bộ entities với filter theo type: Person, Concept, Acronym, Location, Organization, Technical*
+*Search panel với filter theo entity type: Person, Concept, Acronym, Location, Organization, Technical*
 
 ---
 
 ### Galaxy View — 2,221 Nodes · 1,649 Edges
 
-<img src="public/screenshots/04_built_graph_2221_nodes.png" alt="Large Knowledge Graph" width="100%"/>
+![Large Knowledge Graph](public/screenshots/04_built_graph_2221_nodes.png)
 
 *Sau khi NLP pipeline xử lý corpus văn bản — đồ thị phát triển thành galaxy với hàng nghìn entities*
 
@@ -92,7 +73,7 @@
 
 ### Node Info Panel — Chi tiết Entity
 
-<img src="public/screenshots/01_hero_large_graph.png" alt="Node Info Panel" width="100%"/>
+![Node Info Panel](public/screenshots/01_hero_large_graph.png)
 
 *Click bất kỳ node nào để xem: tên, loại entity, weight, danh sách connections và relation types*
 
@@ -100,7 +81,7 @@
 
 ### Settings Panel
 
-<img src="public/screenshots/05_settings_panel.png" alt="Settings Panel" width="100%"/>
+![Settings Panel](public/screenshots/05_settings_panel.png)
 
 *Controls: Node Size Scale, Link Opacity, Particle Speed và hướng dẫn điều hướng 3D*
 
@@ -119,43 +100,38 @@ Khi bạn upload một ZIP chứa văn bản thô (`.txt`, `.md`, `.html`...), N
      └─ NO: Raw text → NLP Build Mode
              │
              ├─ 1. TF-IDF: Tính tần suất thuật ngữ (lọc noise)
-             │
-             ├─ 2. Entity Extraction per sentence:
-             │       ├─ Multi-word capitalized phrases → Named Entities
+             ├─ 2. Entity Extraction per sentence
+             │       ├─ Multi-word capitalized phrases
              │       ├─ ACRONYMS (BERT, GPT, NLP, CNN...)
-             │       ├─ Quoted terms ("knowledge graph")
+             │       ├─ Quoted terms
              │       └─ Regex patterns theo entity type
-             │
-             ├─ 3. Relation Extraction:
+             ├─ 3. Relation Extraction
              │       ├─ Verb patterns: "X uses Y", "X is-a Y"...
              │       └─ Co-occurrence trong cùng câu
-             │
-             ├─ 4. Prune: Xóa isolated nodes (degree = 0)
-             │
+             ├─ 4. Prune: Xóa isolated nodes
              └─ 5. Community Clustering → màu sắc theo cluster
 ```
 
-### Entity Types được nhận diện
+### Entity Types
 
-| Type | Màu | Pattern phát hiện |
-|------|-----|-------------------|
-| `Person` | 🔵 Xanh dương | `"Firstname Lastname"` pattern |
-| `Organization` | 🟢 Xanh lá | Suffix: University, Corp, Lab, Institute... |
-| `Location` | 🟡 Vàng | City, Country, Region, Mountain... |
+| Type | Màu | Pattern |
+|------|-----|---------|
+| `Person` | 🔵 Xanh dương | `"Firstname Lastname"` |
+| `Organization` | 🟢 Xanh lá | University, Corp, Lab... |
+| `Location` | 🟡 Vàng | City, Country, Region... |
 | `Acronym` | 🔵 Cyan | `ALL_CAPS` 2–8 ký tự |
 | `Technical` | 🟣 Tím | camelCase, version numbers |
 | `Concept` | 🩷 Hồng | Các khái niệm chung |
 
 ### Relation Types
 
-| Relation | Pattern phát hiện |
-|----------|------------------|
+| Relation | Pattern |
+|----------|---------|
 | `is-a` | "X is/are/was Y" |
-| `contains` | "X contains/includes/comprises Y" |
-| `uses` | "X uses/utilizes/employs Y" |
+| `contains` | "X contains/includes Y" |
+| `uses` | "X uses/utilizes Y" |
 | `part-of` | "X part of/subset of Y" |
 | `created-by` | "X created by/developed by Y" |
-| `has` | "X has/have Y" |
 | `co-occurs` | Xuất hiện cùng câu (default) |
 
 ---
@@ -169,18 +145,14 @@ Khi bạn upload một ZIP chứa văn bản thô (`.txt`, `.md`, `.html`...), N
 ### Clone & Run
 
 ```bash
-# Clone repository
-git clone https://github.com/yourusername/neurograph.git
-cd neurograph
+git clone https://github.com/baolong06/Visualize-knowledge-graph-models-through-.zip-datasets.git
+cd Visualize-knowledge-graph-models-through-.zip-datasets
 
-# Cài dependencies
 npm install
-
-# Chạy development server
 npm run dev
 ```
 
-Mở trình duyệt: **http://localhost:3000**
+Mở: **http://localhost:3000**
 
 ### Build Production
 
@@ -191,31 +163,47 @@ npm start
 
 ---
 
+## 🐳 Docker
+
+```bash
+# Chạy với Docker Compose
+docker compose up --build
+
+# Hoặc build thủ công
+docker build -t neurograph:latest .
+docker run -p 3000:3000 neurograph:latest
+```
+
+Xem chi tiết tại [DOCKER.md](DOCKER.md)
+
+---
+
 ## 📁 Cấu trúc dự án
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx              # Root layout, Google Fonts, metadata
-│   ├── page.tsx                # Entry point → AppShell
+│   ├── layout.tsx              # Root layout, Google Fonts
+│   ├── page.tsx                # Entry point
 │   └── globals.css             # Design system, CSS variables
 │
 ├── components/
-│   ├── AppShell.tsx            # Main layout: routing, state, streaming
-│   ├── Graph3D.tsx             # WebGL 3D graph (3d-force-graph UMD)
-│   ├── Navbar.tsx              # Top navigation bar
-│   ├── UploadPanel.tsx         # Drag & drop upload panel
+│   ├── AppShell.tsx            # Main layout + state management
+│   ├── Graph3D.tsx             # WebGL 3D graph (3d-force-graph)
+│   ├── Navbar.tsx              # Top navigation
+│   ├── UploadPanel.tsx         # Drag & drop upload
 │   ├── SearchPanel.tsx         # Node search & filter
 │   ├── NodeInfoPanel.tsx       # Node detail sidebar
 │   └── BuildProgressPanel.tsx  # Real-time NLP build terminal
 │
 └── lib/
-    ├── types.ts                # TypeScript interfaces & BuildProgress type
-    ├── parser.ts               # ZIP parser: CSV/JSON/TXT/raw text extractor
+    ├── types.ts                # TypeScript interfaces
+    ├── parser.ts               # ZIP parser (CSV/JSON/TXT/raw text)
     └── nlp.ts                  # NLP engine: entity & relation extraction
 
 public/
-├── 3d-force-graph.min.js       # UMD bundle (bypasses Turbopack ESM issues)
+├── 3d-force-graph.min.js       # WebGL graph library (UMD bundle)
+├── test_ai_corpus.zip          # Sample dataset for testing
 └── screenshots/                # Product screenshots
 ```
 
@@ -227,97 +215,54 @@ public/
 |-------|-----------|
 | Framework | Next.js 15 (App Router) |
 | Language | TypeScript 5 |
-| 3D Engine | [3d-force-graph](https://github.com/vasturiano/3d-force-graph) + Three.js |
+| 3D Engine | 3d-force-graph + Three.js |
 | Animation | Framer Motion |
 | Icons | Phosphor Icons |
-| Styling | Tailwind CSS v4 + Vanilla CSS |
+| Styling | Tailwind CSS v4 |
 | ZIP parsing | JSZip |
 | CSV parsing | PapaParse |
-| NLP | Custom client-side engine (no backend required) |
+| NLP | Custom client-side engine |
 
 ---
 
 ## 🎮 Hướng dẫn sử dụng
 
-### Điều hướng 3D Graph
+### Điều hướng 3D
 
 | Thao tác | Hành động |
 |----------|-----------|
 | Kéo chuột trái | Xoay graph |
-| Chuột phải + kéo | Pan (di chuyển ngang) |
-| Scroll / Middle-click | Zoom in/out |
-| Click node | Xem thông tin chi tiết |
+| Chuột phải + kéo | Pan |
+| Scroll | Zoom in/out |
+| Click node | Xem chi tiết |
 
-### Upload Dataset có cấu trúc
+### Upload Dataset
 
 1. Click icon **☁ Upload** trên navbar
-2. Kéo thả file `.zip` vào dropzone, hoặc click để chọn file
-3. ZIP có thể chứa:
-   - `edges.csv` với cột `source, target, relation`
-   - `graph.json` với `{ nodes: [], links: [] }`
-   - `triplets.txt` với format `head \t relation \t tail`
-
-### Auto-build từ Raw Text
-
-1. Upload ZIP chứa các file `.txt`, `.md`, `.html`
-2. Hệ thống tự detect và chuyển sang NLP Build Mode
-3. Quan sát real-time:
-   - **Canvas 3D**: nodes xuất hiện dần khi entities được phát hiện
-   - **Build Panel**: entity log streaming + progress bar
-4. Khi hoàn thành: explore graph, click nodes để xem connections
-
-### Tạo file test ZIP
-
-```bash
-# macOS / Linux
-zip my_corpus.zip article1.txt article2.txt notes.md
-
-# Windows PowerShell
-Compress-Archive -Path .\docs\*.txt -DestinationPath my_corpus.zip
-```
-
-> **Tip**: Text tiếng Anh với nhiều danh từ riêng, tên tổ chức, thuật ngữ kỹ thuật sẽ cho kết quả tốt nhất.
+2. Kéo thả `.zip` vào dropzone
+3. Hệ thống tự detect: structured → parse ngay; raw text → NLP build mode
 
 ---
 
 ## 📊 Performance
 
-| Kích thước corpus | Entities | Relations | Thời gian build |
-|-------------------|----------|-----------|-----------------|
-| 2 files · ~2 KB | ~50 | ~80 | < 1s |
-| 5 files · ~10 KB | ~200 | ~400 | ~2s |
-| 10 files · ~50 KB | ~800 | ~1,200 | ~5s |
-| 20+ files · ~200 KB | ~2,000+ | ~1,500+ | ~15s |
-
-> Graph rendering giới hạn ở **2,000 nodes / 5,000 edges** để đảm bảo WebGL performance ổn định.
-
----
-
-## 🔧 Các vấn đề kỹ thuật đã giải quyết
-
-### 1. Turbopack ESM/UMD Conflict
-`3d-force-graph` publish dạng UMD nhưng Turbopack wrap nó thành CommonJS module, phá vỡ `window.ForceGraph3D`. **Giải pháp**: load file `.min.js` từ `/public` bằng `<script>` tag với eval-sandbox fallback để bypass module wrapping.
-
-### 2. React Maximum Update Depth
-NLP emit progress 100+ lần/giây gây React render loop. **Giải pháp**: dùng `requestAnimationFrame` throttle + `Promise.resolve().then()` (micro-task queue) để tách `setState` khỏi render cycle.
-
-### 3. SSR với WebGL
-Three.js và 3d-force-graph yêu cầu `window` object không có trong SSR. **Giải pháp**: `next/dynamic` với `{ ssr: false }` cho `Graph3D` component.
-
-### 4. Graph Position Preservation
-Khi thêm nodes mới trong lúc build, các nodes cũ không bị jump position. **Giải pháp**: `3d-force-graph` tự preserve positions theo node ID khi gọi `.graphData()` incremental.
+| Corpus size | Entities | Relations | Build time |
+|-------------|----------|-----------|------------|
+| 2 files · 2 KB | ~50 | ~80 | < 1s |
+| 5 files · 10 KB | ~200 | ~400 | ~2s |
+| 10 files · 50 KB | ~800 | ~1,200 | ~5s |
+| 20+ files · 200 KB | ~2,000+ | ~1,500+ | ~15s |
 
 ---
 
 ## 🗺️ Roadmap
 
-- [ ] **Backend NLP**: Tích hợp FastAPI + spaCy/transformers cho accuracy cao hơn
-- [ ] **Graph Persistence**: Lưu graph vào `localStorage` / `IndexedDB`
-- [ ] **Export**: Xuất graph ra JSON / CSV / PNG / SVG
-- [ ] **Semantic Search**: Tìm kiếm bằng vector embedding
-- [ ] **Graph Analytics**: PageRank, betweenness centrality, clustering coefficient
-- [ ] **Multi-language NLP**: Hỗ trợ tiếng Việt và các ngôn ngữ khác
-- [ ] **Collaborative Mode**: Real-time multi-user annotation
+- [ ] Backend NLP với FastAPI + spaCy/transformers
+- [ ] Graph Persistence (localStorage / IndexedDB)
+- [ ] Export: JSON / CSV / PNG / SVG
+- [ ] Semantic Search bằng vector embedding
+- [ ] Graph Analytics: PageRank, betweenness centrality
+- [ ] Multi-language NLP (tiếng Việt)
 
 ---
 
@@ -327,10 +272,4 @@ MIT © 2026 NeuroGraph
 
 ---
 
-<div align="center">
-
-Built with ❤️ · Next.js · Three.js · Framer Motion · TypeScript
-
 *"Knowledge is a network, not a list."*
-
-</div>
